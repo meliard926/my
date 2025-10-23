@@ -1,0 +1,125 @@
+/* بدنه کلی صفحه */
+body {
+  background-color: #203354;       /* رنگ پس‌زمینه (سیاه مایل به خاکستری) */
+  color: #f9fafc;                    /* رنگ نوشته‌ها */
+  font-family: sans-serif;         /* فونت ساده و تمیز */
+  margin: 0;                       /* حذف فاصله دور صفحه */
+  height: 100vh;                   /* ارتفاع برابر با ارتفاع کل صفحه */
+  border: 2px solid #4f6d96;          /* کادر دور صفحه */
+  border-radius: 20px;             /* گوشه‌های گرد */
+  display: flex;                   /* برای وسط‌چین کردن محتوا */
+  flex-direction: column;          /* بچه‌ها زیر هم قرار بگیرن */
+  align-items: center;             /* وسط از نظر افقی */
+  justify-content: center;         /* وسط از نظر عمودی */
+}
+
+/* عکس وسط صفحه */
+header img {
+  width: 150px;                    /* عرض عکس */
+  height: 150px;                   /* ارتفاع عکس */
+  border-radius: 50%;              /* عکس رو دایره‌ای می‌کنه */
+  object-fit: cover;               /* عکس رو درست جا می‌ده */
+  border:  2px solid #4f6d96;          /* حاشیه دور عکس */
+}
+
+/* تیترها */
+h1, h2, h3 {
+  text-align: center;              /* وسط‌چین */
+  margin: 10px 0;
+}
+
+/* نوار پایین صفحه */
+nav {
+  position: absolute;              /* فیکس بشه پایین */
+  bottom: 20px;                    /* فاصله از پایین */
+  display: flex;
+  gap: 20px;                       /* فاصله بین دکمه‌ها */
+}
+
+/* لینک‌ها در نوار پایین */
+nav a {
+  text-decoration: none;           /* حذف خط زیر */
+  color: #f9fafc;
+  border:  2px solid #4f6d96;
+  padding: 8px 15px;
+  border-radius: 10px;
+  transition: 0.3s;                /* افکت نرم */
+}
+
+nav a:hover {
+  background-color: #203354;
+}
+
+/* انیمیشن بالا آمدن متن‌ها */
+section {section {
+  opacity: 0;
+  transform: translateY(50px);
+  pointer-events: none;
+  position: absolute;
+  top: 120px;
+  left: 0;
+  right: 0;
+  margin: auto;
+  text-align: center;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+}
+
+/* تعریف خود انیمیشن */
+@keyframes moveUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* همه بخش‌ها قایم باشن به‌صورت پیش‌فرض */
+section {
+  display: none;
+}
+
+section:target {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  position: relative;
+}
+
+body:not(:has(:target)) #about {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  position: relative;
+}
+/* 🔹 افکت نرم‌تر برای بالا اومدن و محو شدن متن‌ها */
+section {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  display: none;
+}
+
+/* وقتی بخش فعال میشه */
+section:target {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* وقتی هنوز هیچ بخشی انتخاب نشده (پیش‌فرض درباره من) */
+body:not(:has(:target)) #about {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 🔹 کادر دور کل صفحه */
+.wrapper {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  right: 15px;
+  bottom: 15px;
+  border: 2px solid #5a5a5a;     /* رنگ قاب */
+  border-radius: 20px;           /* گوشه‌های گرد */
+  pointer-events: none;          /* باعث میشه رو دکمه‌ها تاثیر نذاره */
+}
